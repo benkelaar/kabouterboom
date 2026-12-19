@@ -2,9 +2,13 @@
   "name": "kabouterboom",
   "version": "0.0.1",
   "description": "Visualising the life of data",
-  "private": "true",
+  "private": true,
   "scripts": {
-    "build": "rm -rf dist && npx tsc"
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -23,6 +27,12 @@
   },
   "homepage": "https://github.com/benkelaar/kabouterboom#readme",
   "devDependencies": {
-    "typescript": "^4.0.5"
+    "@playwright/test": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.1 <27"
   }
 }
